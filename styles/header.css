@@ -1,109 +1,50 @@
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(190px, 360px) 1fr;
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  min-height: 72px;
+}
+.brand { display: flex; align-items: center; gap: 9px; justify-self: start; font: 700 1.65rem var(--serif); letter-spacing: -.035em; }
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--berry);
+  background: radial-gradient(circle, var(--berry) 0 17%, transparent 19% 34%, var(--berry) 36% 41%, transparent 43%);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-inline: 13px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: var(--canvas);
+}
+.search:focus-within { outline: 2px solid var(--berry); outline-offset: 1px; }
+.search input { background: transparent; border: 0; outline: 0; min-height: 42px; min-width: 0; width: 100%; font-size: .88rem; }
+.search input::placeholder { color: var(--muted); }
+.search-icon { width: 13px; height: 13px; border: 1.5px solid var(--muted); border-radius: 50%; position: relative; flex: 0 0 auto; }
+.search-icon::after { content: ""; position: absolute; right: -4px; bottom: -2px; width: 5px; height: 1.5px; background: var(--muted); rotate: 45deg; }
+.tabs { display: flex; align-items: center; justify-self: end; gap: 6px; }
+.tabs button, .filters button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  background: transparent;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabs button:hover, .tabs button[aria-pressed="true"] { color: var(--berry-dark); background: var(--rose); }
+#saved-count { font-size: .75rem; margin-left: 2px; color: var(--berry-dark); }
 
-.header{
-    height: 50px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    position: fixed;
-    background-color: white;
-    top: 0;
-    right: 0;
-    left: 0;
-    border-color: rgb(223, 221, 221);
-    border-style: solid;
-    border-width: 1px;
-}
-.right-section{
-    width: 150px;
-    display: flex;
-    align-items: center;
-    
-}
-.middle-section{
-    flex: 1;
-    max-width: 500px;
-    display: flex;
-    align-items: center;
-}
-.left-section{
-    width: 200px;
-    width: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.searchbar{
-    font-size: 15px;
-    margin-left: 20px;
-    padding-left: 10px;
-    height: 31px;
-    border: solid 1px gray;
-    border-radius: 17px;
-    box-shadow: inset 1px 2px 3px rgba(0, 0, 0, 0.19);
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-    width: 100%;
-    flex: 1;
-}
-   
-.menu-icon{
-    height: 20px !important;
-    width: 30px !important;
-    margin-left: 13px;
-
-}
-.youtube-logo{
-    height: 20px !important;
-
-}
-.search-btn{
-    height: 34px;
-    width: 50px;
-    background-color: rgb(231 231 231);
-    border: solid 1px rgb(167, 164, 164);
-    margin-left: -3px;
-    border-top-right-radius: 17px;
-    border-bottom-right-radius: 17px;
-
-}
-.mic-icon{
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    margin-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.axeprofile{
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    margin-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.dokmeyezangole{
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    margin-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-}
-.dokmeyevideo{
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    margin-left: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@media (max-width: 650px) {
+  .header-layout { grid-template-columns: 1fr auto; gap: 10px; padding-block: 11px; }
+  .brand { font-size: 1.42rem; }
+  .brand-mark { width: 22px; height: 22px; }
+  .search { grid-row: 2; grid-column: 1 / -1; }
 }

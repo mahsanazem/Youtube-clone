@@ -1,19 +1,57 @@
-p{
-    margin-top:0;
-    font-family: Roboto,'Times New Roman', Times, serif;
+:root {
+  color-scheme: light;
+  --canvas: #f9f6f1;
+  --paper: #fffcf8;
+  --ink: #271f26;
+  --muted: #685965;
+  --berry: #842b49;
+  --berry-dark: #671c36;
+  --rose: #f4e3e7;
+  --line: #e6dce1;
+  --serif: "Playfair Display", Georgia, serif;
+  font: 16px "DM Sans", system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
 }
-body{
-    margin: 0;
-    margin-bottom: 500px;
-    padding-top: 65px;
-    padding-left: 5px;
 
-
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3 { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #aa4972; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.shell { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
+.skip-link:focus { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 10px; background: var(--paper); }
+.eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .12em; color: var(--berry); text-transform: uppercase; }
+.primary-button, .outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: .87rem;
+  font-weight: 700;
+}
+.primary-button { color: white; background: var(--berry); }
+.primary-button:hover { background: var(--berry-dark); }
+.outline-button { color: var(--berry-dark); background: var(--paper); border-color: #dac9d3; }
+.outline-button:hover, .outline-button[aria-pressed="true"] { background: var(--rose); }
 
-.center-img {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+@media (max-width: 650px) {
+  .shell { width: calc(100% - 30px); }
 }
